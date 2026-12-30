@@ -1,0 +1,418 @@
+# Paving / ADA / signal-detection handover rules.
+# basis: standard   = MUTCD "Standard" or PROWAG technical requirement
+#        spec       = GDOT Standard Specification contract requirement
+#        guidance   = MUTCD "Guidance"
+#        practice   = derived workflow step; the cited text supports it but does not state it
+# anchor: verbatim phrase from the source, checked by scripts/verify_sources.py
+schema_version: 1
+accessed: "2026-12-30"
+
+sources:
+  mutcd4:
+    title: "MUTCD 11th Edition with Revision 1, Part 4 - Highway Traffic Signals"
+    publisher: "FHWA"
+    edition: "11th Ed., Rev. 1 (December 2025)"
+    url: "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part4r1.pdf"
+  mutcd6:
+    title: "MUTCD 11th Edition with Revision 1, Part 6 - Temporary Traffic Control"
+    publisher: "FHWA"
+    edition: "11th Ed., Rev. 1 (December 2025)"
+    url: "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part6r1.pdf"
+  prowag:
+    title: "Public Right-of-Way Accessibility Guidelines (36 CFR part 1190)"
+    publisher: "U.S. Access Board"
+    edition: "Final guidelines, August 2023"
+    url: "https://www.access-board.gov/prowag/complete.html"
+  gdot:
+    title: "Standard Specifications, Construction of Transportation Systems"
+    publisher: "Georgia DOT"
+    edition: "2021"
+    url: "https://www.dot.ga.gov/PartnerSmart/Business/Source/specs/2021StandardSpecifications.pdf"
+  gdot_supp:
+    title: "Supplemental Specifications Modifying the 2021 Standard Specifications"
+    publisher: "Georgia DOT"
+    edition: "2024"
+    url: "https://www.dot.ga.gov/PartnerSmart/Business/Source/special_provisions/2021%20Supplemental%20Specifications/2021Supplemental%20Specifications%202024%20Edition.pdf"
+
+scopes:
+  milling-resurfacing: "Milling and resurfacing"
+  ada-ramp-retrofit: "ADA curb ramp retrofit"
+  loop-replacement: "Inductance loop replacement"
+  controller-upgrade: "Signal controller upgrade"
+
+stages:
+  - {id: 1, name: "Pre-Milling & Controller Backup"}
+  - {id: 2, name: "Active Paving / Utility Coordination"}
+  - {id: 3, name: "Sidewalk & ADA Ramp Compliance (PROWAG)"}
+  - {id: 4, name: "Post-Construction Verification & Sign-Off"}
+
+rules:
+  # ---------------- Stage 1 ----------------
+  - id: S1-HP1
+    short: "Backup verified"
+    stage: 1
+    type: hold_point
+    gate: "Backup Verified"
+    basis: practice
+    scopes: [milling-resurfacing, loop-replacement, controller-upgrade]
+    text: "Before field work, save the controller's timing plans and detector settings off-cabinet, confirm the copy opens, and record who may change timing."
+    record: "Backup file name, controller model and firmware, date, verifier"
+    cites:
+      - {source: mutcd4, ref: "Sec. 4A.10 P01-02.A (Guidance)", anchor: "establish a policy to maintain a record of all"}
+  - id: S1-HP2
+    short: "Recall / temp. detection"
+    stage: 1
+    type: hold_point
+    gate: "Recall Active Before Milling"
+    basis: practice
+    scopes: [milling-resurfacing, loop-replacement]
+    text: "Before loops are cut or milled out, confirm temporary detection (where the Contract includes it) is installed and working, or that the signal engineer has approved and applied a recall setting for each affected phase."
+    record: "Method (temporary detection / recall), phases, approving engineer, time applied"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.08.A.3, B.2", anchor: "Install the temporary vehicle detection system in advance of construction activities."}
+      - {source: gdot, ref: "Sec. 937.3.09.B.1", anchor: "necessary vehicle actuation during the"}
+  - id: S1-HP3
+    short: "Loop status survey"
+    stage: 1
+    type: hold_point
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement]
+    text: "Locate all existing loops, determine the operating status of each, and notify the Engineer before loop construction starts at the intersection."
+    record: "Loop-by-loop status (operational / failed), notification date"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.E.1", anchor: "Locate all existing loops, determine the operational status of all loop assemblies"}
+  - id: S1-C1
+    stage: 1
+    type: check
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement, controller-upgrade]
+    text: "Record all detection component ID numbers on a project plan drawing or intersection detail before installation."
+    record: "Drawing number"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.01.A.2", anchor: "Record all detection component ID numbers on a project plan drawing"}
+  - id: S1-C2
+    stage: 1
+    type: check
+    basis: spec
+    scopes: [controller-upgrade]
+    text: "Coordinate the date the contractor assumes maintenance, operation and response for the existing traffic control devices."
+    record: "Transfer date, contacts"
+    cites:
+      - {source: gdot, ref: "Sec. 647.3.01.D.1", anchor: "coordinate the contractor assuming responsibilities"}
+  - id: S1-C3
+    stage: 1
+    type: check
+    basis: guidance
+    scopes: [controller-upgrade]
+    text: "Plan alternate operation for any signal outage: flashing mode, manual control or manual traffic direction, or other traffic control devices."
+    record: "Outage method, responsible party"
+    cites:
+      - {source: mutcd4, ref: "Sec. 4A.10 P02.D (Guidance)", anchor: "Provide for alternate operation of the traffic control signal during a period of failure"}
+
+  # ---------------- Stage 2 ----------------
+  - id: S2-HP1
+    short: "Utility schedule"
+    stage: 2
+    type: hold_point
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement, controller-upgrade]
+    text: "Confirm a schedule with each utility owner stating at which stage of the work its removal or relocation is required."
+    record: "Utility owners, stage, confirmation date"
+    cites:
+      - {source: gdot, ref: "Sec. 105.06", anchor: "plan with each utility owner a schedule of operations"}
+  - id: S2-HP2
+    short: "No loop lead across ramp"
+    stage: 2
+    type: hold_point
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement]
+    text: "Lay out saw cuts so no loop lead crosses a pedestrian ramp or intersection corner radius."
+    record: "Layout checked by"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.B.3", anchor: "Saw cutting a loop lead across a pedestrian ramp or intersection corner radius is prohibited."}
+  - id: S2-C1
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement]
+    text: "Keep existing operational loops in service unless the Engineer says otherwise; place new saw cuts so retained loop wires and lead-ins are not cut."
+    record: "Retained loops"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.E.2-3", anchor: "Maintain all existing, operational loops, unless otherwise notified by the Engineer."}
+  - id: S2-C2
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement]
+    text: "If a retained operational loop fails during construction, notify the Engineer and replace it immediately."
+    record: "Loop ID, failure time, replacement time"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.E.4", anchor: "fails during the construction time frame"}
+  - id: S2-C3
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement]
+    text: "Adjust temporary detection sensors and zones to match each construction phase."
+    record: "Phase, adjustment date"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.08.B.3", anchor: "Adjust the sensors and detection zones for the configuration of"}
+  - id: S2-C4
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [milling-resurfacing]
+    text: "Bevel exposed longitudinal vertical edges over 2 in. (at least 3 in. run per 2 in. removed) and taper transverse edges 10 ft at ramps and ends of milled sections."
+    record: "Stations checked"
+    cites:
+      - {source: gdot, ref: "Sec. 432.3.05.A.3-4", anchor: "Bevel back the longitudinal vertical edges greater than 2 in."}
+  - id: S2-C5
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [milling-resurfacing]
+    text: "Place a temporary tie-in (6:1 or flatter) at exposed edges over 1/2 in. at utility appurtenances, drainage structures and bridge approach slabs open to traffic."
+    record: "Locations"
+    cites:
+      - {source: gdot, ref: "Sec. 432.3.05.A.5", anchor: "Place the temporary tie-in at taper rate of at least 6 to 1"}
+  - id: S2-C6
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [milling-resurfacing]
+    text: "Adjust manholes, valve boxes and other structures to grade so they conform to the finished pavement surface."
+    record: "Structures adjusted"
+    cites:
+      - {source: gdot, ref: "Sec. 611.3.05.A.5, D.3", anchor: "Adjust to the required grade miscellaneous structures"}
+  - id: S2-C7
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [loop-replacement]
+    text: "Cut loop slots wet, at least 4 in. deep, giving at least 3 in. of depth to the top of the wire."
+    record: "Measured depth"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.B.4-5", anchor: "Cut the detector loop in a saw slot a minimum of 4 in."}
+  - id: S2-C8
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [loop-replacement]
+    text: "Verify shaded pavement surface temperature is at least 40 F before cutting and sealing."
+    record: "Temperature, time"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.A.4", anchor: "ambient pavement surface temperature in the shade is a minimum of 40"}
+  - id: S2-C9
+    stage: 2
+    type: check
+    basis: spec
+    scopes: [loop-replacement]
+    text: "Keep every part of a loop at least 3 ft from manhole covers, valves, grates and other conductive objects; place the top stop-bar loop 2 ft upstream of the stop bar unless the Contract says otherwise."
+    record: "Offsets measured"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.A.2-3", anchor: "Do not place a portion of the loop within 3 ft."}
+
+  # ---------------- Stage 3 ----------------
+  - id: S3-HP1
+    short: "Alternate ped. route"
+    stage: 3
+    type: hold_point
+    basis: standard
+    scopes: [milling-resurfacing, ada-ramp-retrofit]
+    text: "Before closing or disrupting a pedestrian route, place the detectable alternate route with accessibility features consistent with the existing facility."
+    record: "Route sketch, inspection time"
+    cites:
+      - {source: mutcd6, ref: "Sec. 6N.04 P08-09 (Standard)", anchor: "Where pedestrian routes are closed, alternate pedestrian routes shall be provided."}
+      - {source: prowag, ref: "R204.1", anchor: "an alternate pedestrian access route must be provided"}
+  - id: S3-HP2
+    short: "Ramp slopes"
+    stage: 3
+    type: hold_point
+    gate: "PROWAG Slope & Detectable Warning Check"
+    basis: standard
+    scopes: [milling-resurfacing, ada-ramp-retrofit]
+    text: "Measure every ramp: running slope 8.3% max (see R304.2.1 length exception) and cross slope 2.1% max (crosswalk exception applies to perpendicular ramps)."
+    record: "Ramp ID, running %, cross %, instrument"
+    cites:
+      - {source: prowag, ref: "R304.2.1-R304.2.2", anchor: "The running slope of the curb ramp shall be 1:12 (8.3%) maximum."}
+      - {source: prowag, ref: "R304.3.1-R304.3.2", anchor: "The cross slope of the curb ramp run shall be 1:48 (2.1%) maximum."}
+  - id: S3-HP3
+    short: "Detectable warning"
+    stage: 3
+    type: hold_point
+    gate: "PROWAG Slope & Detectable Warning Check"
+    basis: standard
+    scopes: [milling-resurfacing, ada-ramp-retrofit]
+    text: "Detectable warning surface: at least 24 in. in the direction of travel, full width of the run, blended transition or landing, and visually contrasting."
+    record: "Ramp ID, depth, width, contrast"
+    cites:
+      - {source: prowag, ref: "R305.1.3-R305.1.4", anchor: "Detectable warning surfaces shall extend 24 inches (610 mm) minimum in the direction of pedestrian travel."}
+  - id: S3-C1
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [ada-ramp-retrofit]
+    text: "Check detectable warning placement against the ramp type (perpendicular cases A-C, parallel, or blended transition)."
+    record: "Ramp ID, case applied"
+    cites:
+      - {source: prowag, ref: "R305.2.1-R305.2.3", anchor: "The location of detectable warning surfaces shall comply with R305.2."}
+  - id: S3-C2
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [ada-ramp-retrofit]
+    text: "Check truncated domes: base diameter 0.9-1.4 in., height 0.2 in., center spacing 1.6-2.4 in."
+    record: "Product, measured values"
+    cites:
+      - {source: prowag, ref: "R305.1.1-R305.1.2", anchor: "a base diameter of 0.9 inches (23 mm) minimum and 1.4 inches (36 mm) maximum"}
+  - id: S3-C3
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [ada-ramp-retrofit]
+    text: "Ramp run clear width at least 48 in. excluding flares (not on a shared use path); flared sides crossed by a circulation path no steeper than 10%."
+    record: "Width, flare %"
+    cites:
+      - {source: prowag, ref: "R304.5.1.1", anchor: "shall be 48 inches (1220 mm) minimum."}
+      - {source: prowag, ref: "R304.2.6", anchor: "The slope of the flared side shall be 1:10 (10.0%) maximum"}
+  - id: S3-C4
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [ada-ramp-retrofit]
+    text: "Where a turn is needed at the top of a perpendicular ramp, provide a 48 x 48 in. minimum landing meeting the R304.2.5 slopes."
+    record: "Landing size and slopes"
+    cites:
+      - {source: prowag, ref: "R304.2.5", anchor: "a landing shall be provided at the top of the curb ramp."}
+  - id: S3-C5
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [ada-ramp-retrofit]
+    text: "Perpendicular ramps: 48 x 48 in. minimum clear area beyond the bottom grade break, inside the crosswalk and outside parallel travel lanes, running slope 5% max."
+    record: "Clear area size, slope"
+    cites:
+      - {source: prowag, ref: "R304.2.4", anchor: "A clear area 48 inches (1220 mm) wide minimum by 48 inches long"}
+  - id: S3-C6
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [milling-resurfacing, ada-ramp-retrofit]
+    text: "At the gutter after overlay: change of grade 13.3% max, or a 24 in. transitional space; surfaces flush with no changes in level."
+    record: "Ramp ID, change of grade, lip height"
+    cites:
+      - {source: prowag, ref: "R304.5.2", anchor: "The change of grade shall not exceed 13.3 percent"}
+      - {source: prowag, ref: "R304.5.4", anchor: "except that changes in level are not permitted."}
+  - id: S3-C7
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [ada-ramp-retrofit]
+    text: "Where existing constraints make a requirement technically infeasible, document it and comply to the maximum extent feasible."
+    record: "Constraint, approver"
+    cites:
+      - {source: prowag, ref: "R202.3", anchor: "compliance with these requirements is required to the maximum extent feasible."}
+  - id: S3-C8
+    stage: 3
+    type: check
+    basis: standard
+    scopes: [ada-ramp-retrofit, controller-upgrade]
+    text: "Pedestrian push buttons: within 5 ft of the ramp run side or far crosswalk line, and 1.5 to 10 ft from the curb or pavement edge."
+    record: "Button ID, offsets"
+    cites:
+      - {source: prowag, ref: "R307.4", anchor: "Pedestrian push buttons shall be located between 1.5 and 10 feet from the edge of the curb or pavement."}
+
+  # ---------------- Stage 4 ----------------
+  - id: S4-HP1
+    short: "Loops back in service"
+    stage: 4
+    type: hold_point
+    basis: spec
+    scopes: [milling-resurfacing, loop-replacement]
+    text: "Every loop removed or destroyed is replaced and returned to full operation; keep temporary detection or recall in place until that is verified."
+    record: "Loop IDs verified, time recall removed"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.E.5", anchor: "replaced and returned to full operation."}
+  - id: S4-HP2
+    short: "Settings match backup"
+    stage: 4
+    type: hold_point
+    basis: practice
+    scopes: [milling-resurfacing, loop-replacement, controller-upgrade]
+    text: "Compare in-service timing, detector and recall settings with the Stage 1 backup; record and authorize every difference."
+    record: "Differences, authorizing engineer"
+    cites:
+      - {source: mutcd4, ref: "Sec. 4A.10 P02.A (Guidance)", anchor: "operating in accordance with the predetermined timing schedule"}
+  - id: S4-C1
+    stage: 4
+    type: check
+    basis: spec
+    scopes: [loop-replacement]
+    text: "Test each loop before sealing, record results on the Loop Installation Data Sheet and leave a copy in the cabinet."
+    record: "Data sheet reference"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.F", anchor: "Test each loop after installing the conductors in the slots cut in the pavement and before sealing."}
+  - id: S4-C2
+    stage: 4
+    type: check
+    basis: spec
+    scopes: [loop-replacement]
+    text: "Seal only dry pavement, with at least 3 in. of sealant above the top conductor."
+    record: "Sealant product, depth"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.02.C", anchor: "Verify that the sealant is a minimum of 3 in."}
+  - id: S4-C3
+    stage: 4
+    type: check
+    basis: spec
+    scopes: [controller-upgrade]
+    text: "Submit controller and cabinet (including conflict monitor) and detection test results; copy the maintaining agency."
+    record: "Submittal date"
+    cites:
+      - {source: gdot, ref: "Sec. 647.3.03.B", anchor: "Controller and Cabinet Testing from Manufacturer (Including conflict monitor)"}
+  - id: S4-C4
+    stage: 4
+    type: check
+    basis: standard
+    scopes: [controller-upgrade]
+    text: "Verify pedestrian change plus buffer interval is not less than the calculated clearance time (buffer at least 2 s) and the walk interval is at least 7 s."
+    record: "Phase, clearance time, programmed values"
+    cites:
+      - {source: mutcd4, ref: "Sec. 4I.06 P04 (Standard)", anchor: "shall not be less than the calculated pedestrian clearance time"}
+      - {source: prowag, ref: "R306.2", anchor: "The walk interval shall be 7 seconds minimum."}
+  - id: S4-C5
+    stage: 4
+    type: check
+    basis: standard
+    scopes: [controller-upgrade]
+    text: "Verify programmed yellow change and red clearance intervals match the engineered values."
+    record: "Phase, design vs programmed"
+    cites:
+      - {source: mutcd4, ref: "Sec. 4F.17 P07 (Standard)", anchor: "The durations of yellow change intervals and red clearance intervals shall be consistent with the"}
+  - id: S4-C6
+    stage: 4
+    type: check
+    basis: spec
+    scopes: [ada-ramp-retrofit, controller-upgrade]
+    text: "Test pedestrian push button circuit continuity, countdown clearance display and audible street-name messages."
+    record: "Button ID, pass/fail"
+    cites:
+      - {source: gdot, ref: "Sec. 937.3.03.C", anchor: "Verify circuit continuity for each pedestrian pushbutton."}
+  - id: S4-C7
+    stage: 4
+    type: check
+    basis: spec
+    scopes: [controller-upgrade]
+    text: "Enter a description of repair work in the cabinet log book."
+    record: "Log book entry date"
+    cites:
+      - {source: gdot, ref: "Sec. 647.3.02.B.2.e", anchor: "Enter a precise description of repair work performed into the log book"}
+  - id: S4-C8
+    stage: 4
+    type: check
+    basis: guidance
+    scopes: [milling-resurfacing]
+    text: "Replace temporary pavement markings, including stop lines and crosswalks, within 14 days of the final surface unless engineering judgment justifies longer."
+    record: "Paving date, marking date"
+    cites:
+      - {source: mutcd6, ref: "Sec. 6J.02 P02 (Guidance)", anchor: "temporary pavement markings should not remain in place"}

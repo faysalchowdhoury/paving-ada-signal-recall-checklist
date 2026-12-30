@@ -1,0 +1,49 @@
+{
+  "templates": {
+    "templates/paving_ada_rules.yaml": {
+      "sha256": "b56c978d3d350ed5683087c161c17e865c7543fe2dbc172294fb4ca8a37de28f"
+    }
+  },
+  "sources": {
+    "mutcd4": {
+      "title": "MUTCD 11th Edition with Revision 1, Part 4 - Highway Traffic Signals",
+      "publisher": "FHWA",
+      "edition": "11th Ed., Rev. 1 (December 2025)",
+      "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part4r1.pdf",
+      "accessed": "2026-12-30",
+      "sha256": "bd427184b2f0bf95d3474dfcb1c568744a246713b4f334aa630379890eddf6fc"
+    },
+    "mutcd6": {
+      "title": "MUTCD 11th Edition with Revision 1, Part 6 - Temporary Traffic Control",
+      "publisher": "FHWA",
+      "edition": "11th Ed., Rev. 1 (December 2025)",
+      "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part6r1.pdf",
+      "accessed": "2026-12-30",
+      "sha256": "f475c3e8776b42f04fc312020b8d7e5d0be86dddfa5094ceb59ed7eb5413ab84"
+    },
+    "prowag": {
+      "title": "Public Right-of-Way Accessibility Guidelines (36 CFR part 1190)",
+      "publisher": "U.S. Access Board",
+      "edition": "Final guidelines, August 2023",
+      "url": "https://www.access-board.gov/prowag/complete.html",
+      "accessed": "2026-12-30",
+      "sha256": "7891640d331a0196a5bef4e8a97ed840693db6bb3e5ade6e62e6df58682b8236"
+    },
+    "gdot": {
+      "title": "Standard Specifications, Construction of Transportation Systems",
+      "publisher": "Georgia DOT",
+      "edition": "2021",
+      "url": "https://www.dot.ga.gov/PartnerSmart/Business/Source/specs/2021StandardSpecifications.pdf",
+      "accessed": "2026-12-30",
+      "sha256": "717a8dc333bb5efffd7445252f6c2390a7b7b092e898cc456251a0f1361e442a"
+    },
+    "gdot_supp": {
+      "title": "Supplemental Specifications Modifying the 2021 Standard Specifications",
+      "publisher": "Georgia DOT",
+      "edition": "2024",
+      "url": "https://www.dot.ga.gov/PartnerSmart/Business/Source/special_provisions/2021%20Supplemental%20Specifications/2021Supplemental%20Specifications%202024%20Edition.pdf",
+      "accessed": "2026-12-30",
+      "sha256": "a32cfecb154b05107f70ae215d9db879e62fe20e050902b1bb69f203620f7a12"
+    }
+  }
+}
