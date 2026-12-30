@@ -54,3 +54,8 @@ def test_unknown_scope_rejected():
 def test_csv_formula_text_is_neutralized():
     row = next(csv.DictReader(io.StringIO(cli.to_csv(DATA, ["loop-replacement"], "=1+1"))))
     assert row["project"] == "'=1+1"
+
+
+def test_traceability_table_is_current():
+    import generate_tables as gt
+    assert gt.OUT.read_text(encoding="utf-8") == gt.build()

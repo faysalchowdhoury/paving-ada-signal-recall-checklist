@@ -56,6 +56,28 @@ The three derived-practice items matter most to read correctly:
 | 3. Sidewalk & ADA Ramp Compliance | Alternate pedestrian route; ramp slopes; detectable warning | 8 |
 | 4. Post-Construction Verification & Sign-Off | Loops back in service; settings match backup | 8 |
 
+![Item counts by scope and stage, and evidence basis by stage](assets/coverage_matrix.png)
+
+The full 38-row [traceability table](docs/traceability_table.md) lists each item with its basis, citation and scope.
+
+### Field acceptance thresholds
+
+| Item | Limit | Source | Rule |
+|---|---|---|---|
+| Curb ramp running slope | 8.3% max (15 ft length exception) | PROWAG R304.2.1, R304.3.1 | S3-HP2 |
+| Curb ramp cross slope | 2.1% max (crosswalk exception, perpendicular ramps) | PROWAG R304.2.2, R304.3.2 | S3-HP2 |
+| Ramp run clear width | 48 in. min (not on shared use paths) | PROWAG R304.5.1.1 | S3-C3 |
+| Flared side slope | 10% max | PROWAG R304.2.6 | S3-C3 |
+| Change of grade at gutter | 13.3% max, or 24 in. transitional space | PROWAG R304.5.2 | S3-C6 |
+| Detectable warning depth | 24 in. min | PROWAG R305.1.4 | S3-HP3 |
+| Loop slot depth / cover over wire | 4 in. min / 3 in. min | GDOT 937.3.02.B | S2-C7 |
+| Pavement temperature for loop cutting | 40 F min, shaded surface | GDOT 937.3.02.A.4 | S2-C8 |
+| Loop offset from conductive objects | 3 ft min | GDOT 937.3.02.A.3 | S2-C9 |
+| Loop sealant above top conductor | 3 in. min | GDOT 937.3.02.C | S4-C2 |
+| Exposed longitudinal milled edge | Bevel if over 2 in. | GDOT 432.3.05.A.3 | S2-C4 |
+| Pedestrian buffer interval | 2 s min | MUTCD 4I.06 | S4-C4 |
+| Temporary pavement markings | 14 days, unless judgment justifies longer | MUTCD 6J.02 (Guidance) | S4-C8 |
+
 ## Quickstart CLI Usage
 
 Requires Python 3.12.
@@ -74,7 +96,9 @@ Verification and figures:
 ```bash
 python scripts/verify_manifest.py          # rule-table hash and citation coverage
 python scripts/verify_sources.py           # downloads the sources and checks every anchor
-python scripts/generate_hero_figure.py     # assets/*.png (300 DPI) and *.pdf
+python scripts/generate_hero_figure.py     # timeline figure, PNG (300 DPI) and PDF
+python scripts/generate_coverage_figure.py # coverage figure, PNG (300 DPI) and PDF
+python scripts/generate_tables.py          # docs/traceability_table.md
 python -m pytest -q
 ```
 
